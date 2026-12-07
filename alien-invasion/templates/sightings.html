@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sightings Log{% endblock %}
+{% block content %}
+<h2>Sightings Log</h2>
+{% if sightings %}
+<p>{{ sightings|length }} sighting{{ "" if sightings|length == 1 else "s" }} stored in the database.</p>
+<table>
+<tr>
+<th>#</th>
+<th>Reported</th>
+<th>Reporter</th>
+<th>Location</th>
+<th>Spacecraft</th>
+<th>Aliens</th>
+<th>Threat</th>
+<th>Abduction</th>
+<th>Details</th>
+</tr>
+{% for s in sightings %}
+<tr>
+<td>{{ s.id }}</td>
+<td>{{ s.reported_at }}</td>
+<td>{{ s.name }}</td>
+<td>{{ s.location }}</td>
+<td>{{ s.ship_type }}</td>
+<td>{{ s.alien_count }}</td>
+<td><span class="threat {{ s.threat|lower }}">{{ s.threat }}</span></td>
+<td>{{ "Yes" if s.abducted else "No" }}</td>
+<td>{{ s.description or "—" }}</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>No sightings reported yet. The skies are quiet... for now. <a href="{{ url_for('report') }}">Report one</a>.</p>
+{% endif %}
+{% endblock %}

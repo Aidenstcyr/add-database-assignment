@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Report a Sighting{% endblock %}
+{% block content %}
+<h2>Report an Alien Sighting</h2>
+<p>Spotted a UFO? Tell Command everything you saw.</p>
+
+<form method="POST" action="{{ url_for('report') }}">
+<label for="name">Your name *</label>
+<input type="text" id="name" name="name" required>
+
+<label for="location">Location of sighting *</label>
+<input type="text" id="location" name="location" placeholder="e.g. Roswell, NM" required>
+
+<label for="ship_type">Type of spacecraft</label>
+<select id="ship_type" name="ship_type">
+<option>Flying Saucer</option>
+<option>Mothership</option>
+<option>Cigar-shaped Craft</option>
+<option>Glowing Orb</option>
+<option>Triangle Craft</option>
+<option>No ship seen</option>
+</select>
+
+<label for="alien_count">Number of aliens seen *</label>
+<input type="number" id="alien_count" name="alien_count" min="0" max="10000" required>
+
+<fieldset>
+<legend>Threat level *</legend>
+{% for level in ["Low", "Medium", "High", "Extreme"] %}
+<label class="inline">
+<input type="radio" name="threat" value="{{ level }}" required> {{ level }}
+</label>
+{% endfor %}
+</fieldset>
+
+<label class="inline">
+<input type="checkbox" name="abducted" value="yes"> Someone was abducted
+</label>
+
+<label for="description">Describe what happened</label>
+<textarea id="description" name="description" rows="4"></textarea>
+
+<button type="submit">Send Report to Command</button>
+</form>
+{% endblock %}

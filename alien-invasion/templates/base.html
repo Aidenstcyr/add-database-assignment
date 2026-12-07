@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{% endblock %} | Alien Invasion Command</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+<h1>👽 Alien Invasion Command</h1>
+<p class="tagline">Earth's last line of defense. Report all extraterrestrial activity.</p>
+<nav>
+<a href="{{ url_for('report') }}">Report a Sighting</a>
+<a href="{{ url_for('sightings_list') }}">Sightings Log</a>
+</nav>
+</header>
+
+<main>
+{% if error %}
+<p class="error">⚠ {{ error }}</p>
+{% endif %}
+{% block content %}{% endblock %}
+</main>
+
+<footer>
+<p>Alien Invasion Command &middot; Built with Flask &middot; Stay vigilant.</p>
+</footer>
+</body>
+</html>
